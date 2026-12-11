@@ -15,7 +15,9 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field, field_validator
 
-DATA_DIR = os.getenv("DATA_DIR", "/app/data")
+# В контейнере DATA_DIR задаётся через ENV (/app/data, том), локально — папка data рядом с main.py
+DEFAULT_DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+DATA_DIR = os.getenv("DATA_DIR", DEFAULT_DATA_DIR)
 DB_PATH = os.path.join(DATA_DIR, "shorturl.db")
 SHORT_ID_LENGTH = 7
 ALPHABET = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
