@@ -76,12 +76,17 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r todo_app/requirements.txt      # или shorturl_app/requirements.txt
 
-cd todo_app && DATA_DIR=./data uvicorn main:app --reload --port 8000
-cd shorturl_app && DATA_DIR=./data uvicorn main:app --reload --port 8001
+cd todo_app && uvicorn main:app --reload --port 8000
+cd shorturl_app && uvicorn main:app --reload --port 8001
 ```
 
-Каталог с базой задаётся переменной `DATA_DIR` (по умолчанию `/app/data`, а в Docker —
-`/app/data` через `ENV`).
+Каталог с базой задаётся переменной `DATA_DIR`. В Docker это `/app/data` (том), задаётся через
+`ENV` в Dockerfile. Локально по умолчанию база создаётся в папке `data/` рядом с `main.py`
+(она в `.gitignore`); путь можно переопределить:
+
+```bash
+DATA_DIR=/tmp/todo uvicorn main:app --port 8000
+```
 
 ## Примеры запросов
 
