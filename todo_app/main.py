@@ -8,7 +8,9 @@ from typing import Iterator, Optional
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-DATA_DIR = os.getenv("DATA_DIR", "/app/data")
+# В контейнере DATA_DIR задаётся через ENV (/app/data, том), локально — папка data рядом с main.py
+DEFAULT_DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+DATA_DIR = os.getenv("DATA_DIR", DEFAULT_DATA_DIR)
 DB_PATH = os.path.join(DATA_DIR, "todo.db")
 
 
