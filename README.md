@@ -3,6 +3,9 @@
 Два микросервиса на FastAPI с хранением данных в SQLite и упаковкой в Docker-контейнеры
 с именованными томами для сохранения данных.
 
+- GitHub: https://github.com/sayapovrv1981/my-fastapi-project
+- Docker Hub: https://hub.docker.com/r/sayapovrv1981/todo-service, https://hub.docker.com/r/sayapovrv1981/shorturl-service
+
 | Сервис | Директория | Порт (host) | Том | Swagger UI |
 |---|---|---|---|---|
 | ToDo | `todo_app/` | 8000 | `todo_data` | http://localhost:8000/docs |
@@ -118,12 +121,28 @@ curl http://localhost:8001/stats/<id>     # ссылки на месте
 
 ## Публикация на Docker Hub
 
+Опубликованные образы:
+
+- https://hub.docker.com/r/sayapovrv1981/todo-service
+- https://hub.docker.com/r/sayapovrv1981/shorturl-service
+
+Команды публикации:
+
 ```bash
 docker login
 docker tag todo-service:latest    <логин>/todo-service:latest
 docker tag shorturl-service:latest <логин>/shorturl-service:latest
 docker push <логин>/todo-service:latest
 docker push <логин>/shorturl-service:latest
+```
+
+Запуск опубликованных образов на любом хосте с доступом к Docker Hub:
+
+```bash
+docker volume create todo_data
+docker volume create shorturl_data
+docker run -d -p 8000:80 -v todo_data:/app/data sayapovrv1981/todo-service:latest
+docker run -d -p 8001:80 -v shorturl_data:/app/data sayapovrv1981/shorturl-service:latest
 ```
 
 ## Требования
